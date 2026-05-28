@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MagicSlides.ai — From Presentation Tool to Content Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f6f5ee;
+      --card:     #fefefe;
+      --border:   #edebe5;
+      --muted:    #7d7c75;
+      --text:     #3a3935;
+      --accent:   #FFD23F;
+      --dark:     #1a1917;
+      --purple:   #5B2EFF;
+      --green:    #9dff0a;
+      --radius:   12px;
+      --max:      860px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(246,245,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-proto {
+      background: var(--dark); color: #fff; font-size: 13px; font-weight: 600;
+      padding: 7px 16px; border-radius: 100px; text-decoration: none;
+      transition: opacity .2s;
+    }
+    .nav-proto:hover { opacity: .8; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 80px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 0;
+      background: var(--dark);
+      position: relative; overflow: hidden;
+    }
+    .hero-img {
+      width: 100%; display: block;
+      max-height: 520px; object-fit: cover; object-position: center top;
+      opacity: .9;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(26,25,23,.85) 100%);
+      display: flex; align-items: flex-end;
+      padding: 48px;
+    }
+    .hero-meta { color: #fff; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 100px; padding: 5px 14px; font-size: 12px; font-weight: 600;
+      letter-spacing: .04em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: block; }
+    .hero-title {
+      font-family: 'Fraunces', serif; font-size: clamp(32px, 5vw, 56px);
+      font-weight: 600; line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero-sub { font-size: 16px; opacity: .7; max-width: 520px; }
+    .hero-strip {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 20px 48px;
+      display: flex; gap: 40px; flex-wrap: wrap;
+    }
+    .hero-strip-item { display: flex; flex-direction: column; gap: 2px; }
+    .hero-strip-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+    .hero-strip-value { font-size: 14px; font-weight: 600; color: var(--text); }
+
+    /* ── SECTION LABELS ── */
+    .section-tag {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Fraunces', serif; font-size: clamp(26px, 4vw, 38px);
+      font-weight: 600; line-height: 1.15; margin-bottom: 20px; color: var(--dark);
+    }
+    h3 {
+      font-family: 'Fraunces', serif; font-size: 22px;
+      font-weight: 600; margin-bottom: 12px; color: var(--dark);
+    }
+    h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    p { margin-bottom: 16px; color: var(--text); }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── TLDR GRID ── */
+    .tldr-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-top: 32px;
+    }
+    .tldr-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 24px;
+    }
+    .tldr-card-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .tldr-card-value { font-size: 15px; font-weight: 600; color: var(--dark); line-height: 1.4; }
+    .chip {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 3px 10px; border-radius: 100px; margin: 2px 3px 2px 0;
+    }
+    .chip-green  { background: #e6ffd1; color: #2d7a00; }
+    .chip-yellow { background: #fff8d6; color: #8a6a00; }
+    .chip-red    { background: #ffe8e8; color: #9b1c1c; }
+
+    /* ── BLOCKQUOTE ── */
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px; margin: 28px 0;
+      background: var(--card); border-radius: 0 var(--radius) var(--radius) 0;
+      font-style: italic; font-size: 18px; color: var(--dark); line-height: 1.5;
+    }
+    blockquote cite { display: block; font-size: 12px; font-style: normal; color: var(--muted); margin-top: 8px; font-weight: 600; }
+
+    /* ── WORKFLOW DIAGRAM ── */
+    .workflow {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 0; margin: 32px 0; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .workflow-step {
+      flex: 1; min-width: 120px;
+      padding: 20px 16px; text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .workflow-step:last-child { border-right: none; }
+    .workflow-step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .workflow-step-action { font-size: 13px; font-weight: 600; color: var(--dark); }
+    .workflow-step-tool { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .workflow-step.pain .workflow-step-num { background: #ffe8e8; border-color: #f5c5c5; color: #9b1c1c; }
+    .workflow-after .workflow-step.good .workflow-step-num { background: #e6ffd1; border-color: #b3f0a0; color: #2d7a00; }
+
+    /* ── COMPETITIVE TABLE ── */
+    .table-wrap { overflow-x: auto; margin: 28px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      background: var(--dark); color: #fff; padding: 12px 16px;
+      text-align: left; font-weight: 600; font-size: 12px;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0,0,0,.02); }
+    tr.highlight td { background: #fffbeb; font-weight: 600; }
+    .check { color: #2d7a00; font-size: 16px; }
+    .cross { color: #c0bbb0; font-size: 16px; }
+
+    /* ── BETS ── */
+    .bets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
+    .bet-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px;
+      position: relative; overflow: hidden;
+    }
+    .bet-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--accent);
+    }
+    .bet-num { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+    .bet-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; margin-bottom: 10px; color: var(--dark); }
+    .bet-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── SCOPE TABLE ── */
+    .scope-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .scope-col { border-radius: var(--radius); padding: 24px; }
+    .scope-col.shipped { background: #efffed; border: 1px solid #b3f0a0; }
+    .scope-col.v2      { background: #fffbeb; border: 1px solid #ffe099; }
+    .scope-col.killed  { background: #f9f9f7; border: 1px solid var(--border); }
+    .scope-col-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+    .scope-col.shipped .scope-col-title { color: #2d7a00; }
+    .scope-col.v2 .scope-col-title { color: #8a6a00; }
+    .scope-col.killed .scope-col-title { color: var(--muted); }
+    .scope-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .scope-col li { font-size: 13px; padding-left: 18px; position: relative; line-height: 1.4; }
+    .scope-col li::before { position: absolute; left: 0; }
+    .scope-col.shipped li::before { content: '✓'; color: #2d7a00; font-weight: 700; }
+    .scope-col.v2 li::before { content: '→'; color: #d4a000; font-weight: 700; }
+    .scope-col.killed li::before { content: '×'; color: var(--muted); font-weight: 700; }
+
+    /* ── IA DIAGRAM ── */
+    .ia-tree { margin: 32px 0; font-family: 'Inter', sans-serif; }
+    .ia-root {
+      background: var(--dark); color: #fff; border-radius: var(--radius);
+      padding: 14px 24px; font-weight: 700; font-size: 15px;
+      display: inline-block; margin-bottom: 0;
+    }
+    .ia-branches {
+      display: flex; gap: 12px; margin-top: 0;
+      padding-top: 0; flex-wrap: wrap;
+      border-left: 2px solid var(--border); margin-left: 40px; padding-left: 24px;
+      padding-top: 20px; margin-top: 4px;
+    }
+    .ia-branch {
+      flex: 1; min-width: 130px; max-width: 180px;
+    }
+    .ia-branch-label {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 13px; font-weight: 600; color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .ia-branch-label.active {
+      background: #fffbeb; border-color: #ffe099;
+    }
+    .ia-leaves { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 2px solid var(--border); }
+    .ia-leaf { font-size: 12px; color: var(--muted); padding: 3px 0; }
+    .ia-leaf.new { color: #2d7a00; font-weight: 600; }
+    .ia-leaf.new::before { content: '+ '; }
+
+    /* ── SCREEN SECTION ── */
+    .screen-block { margin: 40px 0; }
+    .screen-label {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .screen-label-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--dark); color: #fff;
+      font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .screen-label-title { font-size: 18px; font-weight: 700; color: var(--dark); }
+    .screen-img-wrap {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; background: var(--card);
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+    }
+    .screen-img-bar {
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .screen-img-dots { display: flex; gap: 6px; }
+    .screen-img-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .screen-img-dot:nth-child(1) { background: #ff5f56; }
+    .screen-img-dot:nth-child(2) { background: #ffbd2e; }
+    .screen-img-dot:nth-child(3) { background: #27c93f; }
+    .screen-img-wrap img { width: 100%; display: block; }
+    .screen-notes { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .screen-note {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 16px;
+    }
+    .screen-note-num { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .screen-note-text { font-size: 13px; line-height: 1.5; color: var(--text); }
+
+    /* ── FLOW STEPS ── */
+    .flow-steps {
+      display: flex; align-items: flex-start; gap: 0;
+      margin: 28px 0; flex-wrap: wrap;
+    }
+    .flow-step {
+      display: flex; flex-direction: column; align-items: center;
+      flex: 1; min-width: 100px; text-align: center; position: relative;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -10px; top: 12px;
+      color: var(--muted); font-size: 16px;
+    }
+    .flow-step-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--dark); color: #fff;
+      font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 8px; flex-shrink: 0;
+    }
+    .flow-step-name { font-size: 12px; font-weight: 600; color: var(--dark); line-height: 1.3; }
+
+    /* ── ANNOTATION CARDS ── */
+    .annotation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+    .annotation-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .annotation-author {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .annotation-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--dark); color: #fff;
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .annotation-name { font-size: 13px; font-weight: 700; color: var(--dark); }
+    .annotation-section { font-size: 11px; color: var(--muted); }
+    .annotation-text { font-size: 13px; line-height: 1.6; color: var(--text); }
+    .annotation-text ul { padding-left: 16px; margin-top: 6px; }
+    .annotation-text li { margin-bottom: 4px; }
+
+    /* ── VISUAL SYSTEM ── */
+    .colors { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+    .color-swatch {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .color-box {
+      width: 64px; height: 64px; border-radius: 10px;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .color-name { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .color-hex { font-size: 11px; color: var(--muted); font-family: monospace; }
+    .type-samples { margin: 24px 0; display: flex; flex-direction: column; gap: 16px; }
+    .type-sample { display: flex; align-items: baseline; gap: 20px; padding: 16px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+    .type-meta { font-size: 11px; color: var(--muted); font-weight: 600; min-width: 80px; text-transform: uppercase; letter-spacing: .06em; }
+    .type-display { font-family: 'Fraunces', serif; font-size: 32px; color: var(--dark); }
+    .type-body { font-family: 'Inter', sans-serif; font-size: 16px; color: var(--text); }
+
+    /* ── HYPOTHESES ── */
+    .hypothesis-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+    .hypothesis {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 24px;
+      display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 16px;
+    }
+    .hypothesis-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hypothesis-title { font-weight: 700; font-size: 15px; color: var(--dark); margin-bottom: 4px; }
+    .hypothesis-desc { font-size: 13px; color: var(--muted); }
+    .hypothesis-target {
+      background: #efffed; border: 1px solid #b3f0a0;
+      border-radius: 8px; padding: 8px 14px; text-align: center;
+      font-size: 13px; font-weight: 700; color: #2d7a00;
+      white-space: nowrap;
+    }
+
+    /* ── IMPACT ── */
+    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+    .impact-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .impact-icon { font-size: 24px; margin-bottom: 10px; }
+    .impact-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; color: var(--dark); }
+    .impact-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── PROTOTYPE ── */
+    .proto-section {
+      background: var(--dark); border-radius: 20px;
+      padding: 48px; text-align: center; margin: 0;
+    }
+    .proto-section h2 { color: #fff; margin-bottom: 12px; }
+    .proto-section p { color: rgba(255,255,255,.6); margin-bottom: 32px; }
+    .proto-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: var(--dark);
+      font-size: 15px; font-weight: 700; padding: 14px 32px;
+      border-radius: 100px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .proto-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,210,63,.4); }
+    .proto-meta { display: flex; gap: 24px; justify-content: center; margin-top: 24px; }
+    .proto-meta-item { color: rgba(255,255,255,.5); font-size: 13px; }
+    .proto-meta-item strong { color: rgba(255,255,255,.9); display: block; font-size: 16px; margin-bottom: 2px; }
+    .proto-embed {
+      margin-top: 40px; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+      position: relative; padding-top: 56.25%;
+    }
+    .proto-embed iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ── REFLECTION ── */
+    .reflection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .reflection-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .reflection-card h4 { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+    .reflection-card p { font-size: 14px; line-height: 1.6; }
+
+    /* ── TEAM ── */
+    .team-grid { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
+    .team-card {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px; flex: 1; min-width: 220px;
+    }
+    .team-avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: var(--dark); color: #fff;
+      font-size: 16px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .team-name { font-weight: 700; font-size: 15px; color: var(--dark); }
+    .team-handle { font-size: 13px; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 48px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    footer p { font-size: 13px; color: var(--muted); }
+    .back-top { font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none; }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+    /* ── PILL LIST ── */
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .pill {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 100px; padding: 5px 14px; font-size: 13px; color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      nav .nav-links { display: none; }
+      .hero-overlay { padding: 24px; }
+      .hero-strip { padding: 16px 24px; gap: 20px; }
+      .scope-grid { grid-template-columns: 1fr; }
+      .reflection-grid { grid-template-columns: 1fr; }
+      .hypothesis { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MagicSlides · Case Study</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#design-bets">Design Bets</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#prototype">Prototype</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+  <a href="https://www.figma.com/proto/z0df9vTtnX4roSnhbDVomO/Capstone-Project--Magicslides.ai-?node-id=435-10943&t=7h38nxn5CHU2Pxhw-1" target="_blank" class="nav-proto">View Prototype ↗</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="thumbnail.png" alt="MagicSlides Capstone" class="hero-img" />
+  <div class="hero-overlay">
+    <div class="hero-meta">
+      <div class="hero-badge"><span></span> Completed · 10k Designers</div>
+      <div class="hero-title">From Presentation Tool<br>to Content Hub.</div>
+      <div class="hero-sub">Reimagining how MagicSlides — an AI deck generator — extends into the full social content lifecycle.</div>
+    </div>
+  </div>
+</div>
+<div class="hero-strip">
+  <div class="hero-strip-item">
+    <span class="hero-strip-label">Brief</span>
+    <span class="hero-strip-value">Brief 3 · Capstone</span>
+  </div>
+  <div class="hero-strip-item">
+    <span class="hero-strip-label">Problem</span>
+    <span class="hero-strip-value">PS2 — Mobile Slides Generator + Social Calendar</span>
+  </div>
+  <div class="hero-strip-item">
+    <span class="hero-strip-label">Timeline</span>
+    <span class="hero-strip-value">4 weeks · 1-week sprints</span>
+  </div>
+  <div class="hero-strip-item">
+    <span class="hero-strip-label">Team</span>
+    <span class="hero-strip-value">Ashutosh · Hritika · Manthan</span>
+  </div>
+  <div class="hero-strip-item">
+    <span class="hero-strip-label">Domains</span>
+    <span class="hero-strip-value">Product · Strategy · Visual</span>
+  </div>
+</div>
+
+<!-- TL;DR -->
+<section id="tldr">
+  <div class="container">
+    <span class="section-tag">TL;DR</span>
+    <h2>The 60-second version.</h2>
+    <p>We reframed MagicSlides from a one-shot deck generator into a content hub — adding AI social carousels and a scheduling layer so users come back weekly, not just once.</p>
+    <div class="tldr-grid">
+      <div class="tldr-card">
+        <div class="tldr-card-label">Shipped · v1</div>
+        <div class="tldr-card-value">
+          <span class="chip chip-green">Dashboard</span>
+          <span class="chip chip-green">Projects view</span>
+          <span class="chip chip-green">Social Calendar</span>
+          <span class="chip chip-green">Carousel Wizard</span>
+          <span class="chip chip-green">Visual system</span>
+        </div>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-card-label">Scoped · v2</div>
+        <div class="tldr-card-value">
+          <span class="chip chip-yellow">AI generation flow</span>
+          <span class="chip chip-yellow">Calendar grid</span>
+          <span class="chip chip-yellow">Brand sync</span>
+          <span class="chip chip-yellow">Direct publishing</span>
+        </div>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-card-label">Killed</div>
+        <div class="tldr-card-value">
+          <span class="chip chip-red">Analytics</span>
+          <span class="chip chip-red">Team collab</span>
+          <span class="chip chip-red">TikTok / X formats</span>
+        </div>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-card-label">Screens Designed</div>
+        <div class="tldr-card-value" style="font-size:32px;font-family:'Fraunces',serif;">68</div>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-card-label">Prototype Interactions</div>
+        <div class="tldr-card-value" style="font-size:32px;font-family:'Fraunces',serif;">207</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <span class="section-tag">01 — Problem Context</span>
+    <h2>MagicSlides is fast at one job.<br>Then users leave.</h2>
+    <p>For our final capstone, we were handed Brief 3 — a real brief from a real product. MagicSlides is fast at one job: generate a deck. Users create it, export it…</p>
+    <blockquote>And then most users never come back.</blockquote>
+    <p>That gap — between a tool people use once and a product people return to weekly — became our entire project.</p>
+
+    <div class="divider"></div>
+
+    <h3>Why PS2 over PS1?</h3>
+    <div class="bets-grid" style="margin-top:20px;">
+      <div class="bet-card" style="opacity:.5">
+        <div class="bet-num">PS1</div>
+        <div class="bet-title">First-time activation</div>
+        <div class="bet-desc">Improve onboarding and get users to their first "aha" moment. Well-trodden territory.</div>
+      </div>
+      <div class="bet-card">
+        <div class="bet-num" style="color:#2d7a00;">PS2 — Our choice</div>
+        <div class="bet-title">Mobile Slides + Social Calendar</div>
+        <div class="bet-desc">Forces a harder system question: how does a new use case live inside a product built for something else?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY -->
+<section id="opportunity">
+  <div class="container">
+    <span class="section-tag">02 — Opportunity Identification</span>
+    <h2>Six tools. Five context switches.</h2>
+    <p>Before touching a single screen, we mapped what users actually do to go from a deck to a published social post.</p>
+
+    <h4 style="margin-top:28px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;">The Broken Workflow — Today</h4>
+    <div class="workflow">
+      <div class="workflow-step">
+        <div class="workflow-step-num">1</div>
+        <div class="workflow-step-action">Generate deck</div>
+        <div class="workflow-step-tool">MagicSlides</div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-step-num">2</div>
+        <div class="workflow-step-action">Export PDF/PNG</div>
+        <div class="workflow-step-tool">MagicSlides</div>
+      </div>
+      <div class="workflow-step pain">
+        <div class="workflow-step-num">3</div>
+        <div class="workflow-step-action">Crop & reformat</div>
+        <div class="workflow-step-tool">Photoshop</div>
+      </div>
+      <div class="workflow-step pain">
+        <div class="workflow-step-num">4</div>
+        <div class="workflow-step-action">Fix typography</div>
+        <div class="workflow-step-tool">Canva / Figma</div>
+      </div>
+      <div class="workflow-step pain">
+        <div class="workflow-step-num">5</div>
+        <div class="workflow-step-action">Schedule post</div>
+        <div class="workflow-step-tool">Buffer</div>
+      </div>
+      <div class="workflow-step pain">
+        <div class="workflow-step-num">6</div>
+        <div class="workflow-step-action">Publish</div>
+        <div class="workflow-step-tool">IG / LinkedIn</div>
+      </div>
+    </div>
+
+    <blockquote>
+      Users create structured slide content but lack a frictionless way to convert them into social-native carousels and schedule them — causing manual rework and platform churn.
+    </blockquote>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <span class="section-tag">03 — Research</span>
+    <h2>Week 1: audit, teardown, gap.</h2>
+    <p>Before proposing anything, we deeply audited MagicSlides and mapped every competitor across four dimensions that matter for our problem.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>AI Gen</th>
+            <th>Social Format</th>
+            <th>Schedule</th>
+            <th>Brand Sync</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Beautiful.ai</td><td class="check">✓</td><td class="cross">✕</td><td class="cross">✕</td><td class="check">✓</td></tr>
+          <tr><td>Gamma</td><td class="check">✓</td><td class="cross">✕</td><td class="cross">✕</td><td class="check">✓</td></tr>
+          <tr><td>Tome</td><td class="check">✓</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td></tr>
+          <tr><td>Canva</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✕</td><td class="check">✓</td></tr>
+          <tr><td>Adobe + Metricool</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td><strong>MagicSlides (today)</strong></td><td class="check">✓</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td></tr>
+          <tr class="highlight"><td>⭐ MagicSlides (proposed)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote>Nobody owns the full loop. That's the gap.</blockquote>
+    <p style="font-size:14px;color:var(--muted);">Honest note: v1 used secondary research only. Primary user interviews are flagged as v2 validation work.</p>
+  </div>
+</section>
+
+<!-- DIVERGE -->
+<section id="diverge">
+  <div class="container">
+    <span class="section-tag">04 — Diverging for Possibilities</span>
+    <h2>If MagicSlides could go anywhere, where would it go?</h2>
+    <p>With the audit behind us, we opened up. Every touchpoint, every gap, every wish — nothing was off the table.</p>
+    <div class="pill-list">
+      <span class="pill">Mobile-first generation</span>
+      <span class="pill">AI brand voice</span>
+      <span class="pill">Carousel reflow</span>
+      <span class="pill">Direct IG publish</span>
+      <span class="pill">LinkedIn scheduling</span>
+      <span class="pill">Calendar grid</span>
+      <span class="pill">Template marketplace</span>
+      <span class="pill">Team collab</span>
+      <span class="pill">Analytics dashboard</span>
+      <span class="pill">Activation onboarding</span>
+      <span class="pill">Brand kit sync</span>
+      <span class="pill">Notion import</span>
+      <span class="pill">Voice-to-deck</span>
+      <span class="pill">TikTok / X formats</span>
+      <span class="pill">Comment threads</span>
+    </div>
+    <p>Then we did the hard part — most of these will not ship.</p>
+  </div>
+</section>
+
+<!-- DESIGN BETS -->
+<section id="design-bets">
+  <div class="container">
+    <span class="section-tag">05 — Converging</span>
+    <h2>Three design bets. Every decision traces back to one of them.</h2>
+    <p>We forced ourselves to commit to a small number of principles so every design call had a reference point — not just aesthetic preference.</p>
+    <div class="bets-grid">
+      <div class="bet-card">
+        <div class="bet-num">Bet 01</div>
+        <div class="bet-title">Reframe as a Content Hub</div>
+        <div class="bet-desc">Decks and carousels at equal hierarchy. Language shifts from "presentations" to "content." Sidebar, dashboard, and nav treat both formats as first-class.</div>
+      </div>
+      <div class="bet-card">
+        <div class="bet-num">Bet 02</div>
+        <div class="bet-title">The List Is the Calendar</div>
+        <div class="bet-desc">The brief implied a calendar grid. We pushed back. A Projects list that shows platform, edit time, and status already is a calendar — no duplicate surface needed.</div>
+      </div>
+      <div class="bet-card">
+        <div class="bet-num">Bet 03</div>
+        <div class="bet-title">Brand Fidelity Travels</div>
+        <div class="bet-desc">Logo, fonts, palette set up for decks should carry into every carousel automatically. Setup once — consistent everywhere, no manual re-work.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section id="scope">
+  <div class="container">
+    <span class="section-tag">06 — Scope &amp; Tradeoffs</span>
+    <h2>We shipped the system before the feature.</h2>
+    <p>Four weeks, three people. We chose the harder problem — building the system that makes the feature possible, not just the feature itself.</p>
+    <div class="scope-grid">
+      <div class="scope-col shipped">
+        <div class="scope-col-title">✓ Shipped · v1</div>
+        <ul>
+          <li>Dashboard (blank + existing user)</li>
+          <li>Unified Projects view</li>
+          <li>New sidebar IA</li>
+          <li>Empty states</li>
+          <li>Visual system</li>
+          <li>Social Calendar (month + week)</li>
+          <li>AI Carousel wizard (6 steps)</li>
+          <li>Settings suite</li>
+        </ul>
+      </div>
+      <div class="scope-col v2">
+        <div class="scope-col-title">→ Scoped · v2</div>
+        <ul>
+          <li>AI carousel generation flow</li>
+          <li>Calendar grid toggle</li>
+          <li>Brand sync config</li>
+          <li>Direct IG / LinkedIn publishing</li>
+          <li>Format reflow</li>
+        </ul>
+      </div>
+      <div class="scope-col killed">
+        <div class="scope-col-title">× Killed</div>
+        <ul>
+          <li>Analytics dashboard</li>
+          <li>Team collaboration</li>
+          <li>TikTok / X formats</li>
+          <li>Activation onboarding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IA -->
+<section id="ia">
+  <div class="container">
+    <span class="section-tag">07 — Information Architecture</span>
+    <h2>A new structure for two formats.</h2>
+    <p>The sidebar IA was the most consequential single decision — it defined how users would think about the product. Carousels had to live at the same level as everything else.</p>
+
+    <div class="ia-tree">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+        <div class="ia-root">MagicSlides</div>
+      </div>
+      <div class="ia-branches">
+        <div class="ia-branch">
+          <div class="ia-branch-label">Dashboard</div>
+          <div class="ia-leaves">
+            <div class="ia-leaf">Quick Actions</div>
+            <div class="ia-leaf new">Create Carousel CTA</div>
+            <div class="ia-leaf">Create Presentation CTA</div>
+            <div class="ia-leaf new">Recent Carousels</div>
+            <div class="ia-leaf">Recent Presentations</div>
+          </div>
+        </div>
+        <div class="ia-branch">
+          <div class="ia-branch-label active">AI Carousels ✦ new</div>
+          <div class="ia-leaves">
+            <div class="ia-leaf new">Topic input</div>
+            <div class="ia-leaf new">Outline review</div>
+            <div class="ia-leaf new">Customize carousel</div>
+            <div class="ia-leaf new">Customize style</div>
+            <div class="ia-leaf new">Carousel editor</div>
+          </div>
+        </div>
+        <div class="ia-branch">
+          <div class="ia-branch-label">Templates</div>
+          <div class="ia-leaves">
+            <div class="ia-leaf">Business</div>
+            <div class="ia-leaf">Education</div>
+            <div class="ia-leaf">Marketing</div>
+            <div class="ia-leaf">Social Media</div>
+          </div>
+        </div>
+        <div class="ia-branch">
+          <div class="ia-branch-label">Projects</div>
+          <div class="ia-leaves">
+            <div class="ia-leaf">All content</div>
+            <div class="ia-leaf">Presentations</div>
+            <div class="ia-leaf new">Carousels</div>
+            <div class="ia-leaf">Platform filter</div>
+          </div>
+        </div>
+        <div class="ia-branch">
+          <div class="ia-branch-label active">Calendar ✦ new</div>
+          <div class="ia-leaves">
+            <div class="ia-leaf new">Month view</div>
+            <div class="ia-leaf new">Week view</div>
+            <div class="ia-leaf new">Schedule post</div>
+            <div class="ia-leaf new">AI captions</div>
+          </div>
+        </div>
+        <div class="ia-branch">
+          <div class="ia-branch-label">Settings</div>
+          <div class="ia-leaves">
+            <div class="ia-leaf">Profile</div>
+            <div class="ia-leaf">Notifications</div>
+            <div class="ia-leaf">Security</div>
+            <div class="ia-leaf">Billing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:16px;">✦ New surfaces added in this capstone. All other surfaces are redesigned to accommodate the new IA.</p>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <span class="section-tag">08 — Designing the Solution</span>
+    <h2>Five surfaces. One content hub.</h2>
+
+    <!-- Dashboard -->
+    <div class="screen-block">
+      <div class="screen-label">
+        <div class="screen-label-num">1</div>
+        <div class="screen-label-title">Dashboard — A new home for two formats</div>
+      </div>
+      <div class="screen-img-wrap">
+        <div class="screen-img-bar">
+          <div class="screen-img-dots">
+            <div class="screen-img-dot"></div><div class="screen-img-dot"></div><div class="screen-img-dot"></div>
+          </div>
+        </div>
+        <img src="Assets/hifi-dashboard-blank.png" alt="MagicSlides Dashboard - Blank State" />
+      </div>
+      <div class="screen-notes">
+        <div class="screen-note">
+          <div class="screen-note-num">Decision 01</div>
+          <div class="screen-note-text">Two equal CTAs — a dark card pulls focus to the new carousel feature without deprioritising the existing one.</div>
+        </div>
+        <div class="screen-note">
+          <div class="screen-note-num">Decision 02</div>
+          <div class="screen-note-text">Two empty states kept separate — not merged. The duplication is intentional: it sets clear expectations for what each format is.</div>
+        </div>
+        <div class="screen-note">
+          <div class="screen-note-num">Decision 03</div>
+          <div class="screen-note-text">Credits counter top-right — reframed as a feature visibility cue, not just a usage limit.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generation Flow -->
+    <div class="screen-block">
+      <div class="screen-label">
+        <div class="screen-label-num">2</div>
+        <div class="screen-label-title">AI Magic Social Carousels — 6-Step Generation Flow</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:16px;">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">
+          <strong style="color:var(--dark);">Why this flow?</strong> — Users usually have an idea or topic but don't know how to turn it into a structured social media carousel. This flow helps them go from a simple input to a ready-to-edit set of slides in a guided, step-by-step way. It removes: blank canvas anxiety, manual slide structuring, and design guesswork.
+        </p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-step-circle">1</div>
+            <div class="flow-step-name">Topic Input</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-circle">2</div>
+            <div class="flow-step-name">Outline Review</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-circle">3</div>
+            <div class="flow-step-name">Customize Carousel</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-circle">4</div>
+            <div class="flow-step-name">Customize Style</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-circle">5</div>
+            <div class="flow-step-name">AI Images</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-circle">6</div>
+            <div class="flow-step-name">Confirm &amp; Generate</div>
+          </div>
+        </div>
+        <div class="divider" style="margin:20px 0;"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;">Text Density</div>
+            <div style="font-size:13px;display:flex;flex-direction:column;gap:4px;">
+              <span>● Short, clean and punchy</span>
+              <span>● Balanced content per slide</span>
+              <span>● More explanation &amp; depth</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;">Carousel Tone</div>
+            <div style="font-size:13px;display:flex;flex-direction:column;gap:4px;">
+              <span>● Persuasive</span>
+              <span>● Friendly</span>
+              <span>● Bold</span>
+              <span>● Storytelling</span>
+              <span>● Simplified</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;">Image Art Style</div>
+            <div style="font-size:13px;display:flex;flex-direction:column;gap:4px;">
+              <span>● Realistic</span>
+              <span>● Illustration</span>
+              <span>● 3D</span>
+              <span>● Abstract</span>
+              <span>● Line</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel Preview -->
+    <div class="screen-block">
+      <div class="screen-label">
+        <div class="screen-label-num">3</div>
+        <div class="screen-label-title">Carousel Editor — 8 panel states</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;">
+        <p style="font-size:13px;color:var(--text);margin-bottom:16px;">This is the Edit generated Carousels Preview Flow — Chat with your design, Change Color, Theme, Fonts &amp; directly schedule post or download the carousel you've made.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;font-weight:600;">🎨 Quick Colors</div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;font-weight:600;">🖼 Change Theme</div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;font-weight:600;">Aa Quick Fonts</div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;font-weight:600;">💬 AI Chat</div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;font-weight:600;">📅 Schedule Post</div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;font-weight:600;">💳 Upgrade Modal</div>
+        </div>
+        <div style="margin-top:16px;background:#fffbeb;border:1px solid #ffe099;border-radius:8px;padding:14px 16px;font-size:13px;">
+          <strong>AI Chat prompt (personalised):</strong> "Got an idea, Manthan?" — with quick prompts: <em>Apply a consistent visual style / Create a scroll-stopping carousel / Improve hook &amp; CTA / Make it more professional</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="screen-block">
+      <div class="screen-label">
+        <div class="screen-label-num">4</div>
+        <div class="screen-label-title">Projects — The list is the calendar</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);">
+          <h4 style="margin-bottom:4px;">The brief implied a calendar grid. We pushed back.</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0;">A Projects list that shows Name + Format + Platform + Edited already functions as a calendar — without a duplicate surface.</p>
+        </div>
+        <table style="width:100%;font-size:14px;border-collapse:collapse;">
+          <thead>
+            <tr style="background:var(--bg);">
+              <th style="padding:12px 20px;text-align:left;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);">Name</th>
+              <th style="padding:12px 20px;text-align:left;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);">Format</th>
+              <th style="padding:12px 20px;text-align:left;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);">Platform</th>
+              <th style="padding:12px 20px;text-align:left;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);">Edited</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 20px;font-weight:600;">7 Habits That Will Change Your 2026</td><td style="padding:12px 20px;">Carousel</td><td style="padding:12px 20px;"><span style="background:#e8f0fe;color:#1a56db;padding:2px 10px;border-radius:100px;font-size:12px;font-weight:600;">Instagram</span></td><td style="padding:12px 20px;color:var(--muted);">3h ago</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 20px;font-weight:600;">AI Assistants 2025</td><td style="padding:12px 20px;">Presentation</td><td style="padding:12px 20px;"><span style="background:#f3f4f6;color:#374151;padding:2px 10px;border-radius:100px;font-size:12px;font-weight:600;">Internal</span></td><td style="padding:12px 20px;color:var(--muted);">1d ago</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 20px;font-weight:600;">Smart Reports That Drive Decisions</td><td style="padding:12px 20px;">Carousel</td><td style="padding:12px 20px;"><span style="background:#e0f2fe;color:#0369a1;padding:2px 10px;border-radius:100px;font-size:12px;font-weight:600;">LinkedIn</span></td><td style="padding:12px 20px;color:var(--muted);">2d ago</td></tr>
+            <tr><td style="padding:12px 20px;font-weight:600;">Thermodynamics 101</td><td style="padding:12px 20px;">Presentation</td><td style="padding:12px 20px;"><span style="background:#f3f4f6;color:#374151;padding:2px 10px;border-radius:100px;font-size:12px;font-weight:600;">Internal</span></td><td style="padding:12px 20px;color:var(--muted);">5d ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Social Calendar -->
+    <div class="screen-block">
+      <div class="screen-label">
+        <div class="screen-label-num">5</div>
+        <div class="screen-label-title">Social Calendar — Month &amp; Week views</div>
+      </div>
+      <div class="screen-img-wrap">
+        <div class="screen-img-bar">
+          <div class="screen-img-dots">
+            <div class="screen-img-dot"></div><div class="screen-img-dot"></div><div class="screen-img-dot"></div>
+          </div>
+        </div>
+        <img src="Assets/hifi-social-calendar.png" alt="Social Calendar - Month View" />
+      </div>
+      <div class="screen-notes" style="margin-top:16px;">
+        <div class="screen-note">
+          <div class="screen-note-num">Schedule Post Flow (4 steps)</div>
+          <div class="screen-note-text">Select Channel → Pick Date &amp; Time → Generate Captions with AI → Confirm Schedule</div>
+        </div>
+        <div class="screen-note">
+          <div class="screen-note-num">AI Suggestion</div>
+          <div class="screen-note-text">"Best time to post: 9:30 AM — based on past engagement"</div>
+        </div>
+        <div class="screen-note">
+          <div class="screen-note-num">Caption helper</div>
+          <div class="screen-note-text">0 / 2200 character counter with live tips: Hook readers in first line / Use emojis / Include a clear CTA</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISUAL SYSTEM -->
+<section id="visual-system">
+  <div class="container">
+    <span class="section-tag">09 — Visual System</span>
+    <h2>Paper, not software.</h2>
+    <p>A deliberate move away from typical SaaS-blue-and-white — toward a cream palette that feels editorial, calm, and considered.</p>
+
+    <div class="colors">
+      <div class="color-swatch">
+        <div class="color-box" style="background:#f6f5ee;"></div>
+        <div class="color-name">Surface</div>
+        <div class="color-hex">#f6f5ee</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-box" style="background:#fefefe;"></div>
+        <div class="color-name">Card</div>
+        <div class="color-hex">#fefefe</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-box" style="background:#edebe5;"></div>
+        <div class="color-name">Border</div>
+        <div class="color-hex">#edebe5</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-box" style="background:#7d7c75;"></div>
+        <div class="color-name">Muted</div>
+        <div class="color-hex">#7d7c75</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-box" style="background:#3a3935;"></div>
+        <div class="color-name">Text</div>
+        <div class="color-hex">#3a3935</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-box" style="background:#FFD23F;"></div>
+        <div class="color-name">Accent</div>
+        <div class="color-hex">#FFD23F</div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-box" style="background:#1a1917;"></div>
+        <div class="color-name">Dark</div>
+        <div class="color-hex">#1a1917</div>
+      </div>
+    </div>
+
+    <div class="type-samples">
+      <div class="type-sample">
+        <span class="type-meta">Display</span>
+        <span class="type-display">Fraunces — editorial weight for headlines and pull-quotes.</span>
+      </div>
+      <div class="type-sample">
+        <span class="type-meta">Body / UI</span>
+        <span class="type-body">Inter — clear, dense, readable at long scroll lengths.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION SECTION -->
+<section id="annotations">
+  <div class="container">
+    <span class="section-tag">10 — Team Annotations</span>
+    <h2>Why each section was built the way it was.</h2>
+    <p>Each team member annotated their screens directly in the prototype canvas — here's the design rationale in their own words.</p>
+    <div class="annotation-grid">
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar">AS</div>
+          <div>
+            <div class="annotation-name">Ashutosh Shukla</div>
+            <div class="annotation-section">Generation Flow</div>
+          </div>
+        </div>
+        <div class="annotation-text">
+          AI carousel generation flow use cases:
+          <ul>
+            <li>Enter a topic or prompt</li>
+            <li>Choose platform (Instagram / LinkedIn)</li>
+            <li>Select a visual style or brand</li>
+            <li>Let AI generate slide content &amp; layout</li>
+            <li>Review and customize before exporting or scheduling</li>
+          </ul>
+        </div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar">AS</div>
+          <div>
+            <div class="annotation-name">Ashutosh Shukla</div>
+            <div class="annotation-section">Social Calendar</div>
+          </div>
+        </div>
+        <div class="annotation-text">
+          Why users need scheduling:
+          <ul>
+            <li>Plan content weekly or monthly</li>
+            <li>Consistent posting without manual reminders</li>
+            <li>Manage multiple posts across platforms</li>
+            <li>Prefer scheduling instead of posting instantly</li>
+          </ul>
+        </div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar">MU</div>
+          <div>
+            <div class="annotation-name">Manthan Ugemuge</div>
+            <div class="annotation-section">Carousel Editor</div>
+          </div>
+        </div>
+        <div class="annotation-text">
+          Chat with your design — integration of pricing plan here. Change Color, Theme, Fonts &amp; directly schedule post or download the carousel you have made.
+        </div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar">MU</div>
+          <div>
+            <div class="annotation-name">Manthan Ugemuge</div>
+            <div class="annotation-section">Templates</div>
+          </div>
+        </div>
+        <div class="annotation-text">
+          Choose from a wide variety of templates for social media, for different use cases. Customise style or keep the same. Never start from a blank canvas again.
+        </div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar">AS</div>
+          <div>
+            <div class="annotation-name">Ashutosh Shukla</div>
+            <div class="annotation-section">Projects</div>
+          </div>
+        </div>
+        <div class="annotation-text">
+          The Projects screen lets users view, manage, and resume all created content:
+          <ul>
+            <li>Open or continue editing</li>
+            <li>Rename or delete</li>
+            <li>Duplicate a project</li>
+            <li>Prepare for publishing or scheduling</li>
+          </ul>
+        </div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar">HJ</div>
+          <div>
+            <div class="annotation-name">Hritika Jain</div>
+            <div class="annotation-section">Settings</div>
+          </div>
+        </div>
+        <div class="annotation-text">
+          Users manage everything in one place:
+          <ul>
+            <li>Update their profile</li>
+            <li>Control notification preferences</li>
+            <li>Secure their account</li>
+            <li>Handle billing without confusion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOTYPE -->
+<section id="prototype" style="padding:80px 0;">
+  <div class="container">
+    <div class="proto-section">
+      <h2>68 screens. 207 interactions. Fully wired.</h2>
+      <p>Click through the complete prototype — from a blank dashboard to a scheduled post.</p>
+      <a href="https://www.figma.com/proto/z0df9vTtnX4roSnhbDVomO/Capstone-Project--Magicslides.ai-?node-id=435-10943&t=7h38nxn5CHU2Pxhw-1" target="_blank" class="proto-btn">
+        ▶ Open Prototype
+      </a>
+      <div class="proto-meta">
+        <div class="proto-meta-item"><strong>7</strong>sections</div>
+        <div class="proto-meta-item"><strong>68</strong>screens</div>
+        <div class="proto-meta-item"><strong>207</strong>interactions</div>
+        <div class="proto-meta-item"><strong>Figma</strong>hi-fi</div>
+      </div>
+      <div class="proto-embed">
+        <iframe
+          src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/z0df9vTtnX4roSnhbDVomO/Capstone-Project--Magicslides.ai-?node-id=435-10943&t=7h38nxn5CHU2Pxhw-1"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALIDATION -->
+<section id="validation">
+  <div class="container">
+    <span class="section-tag">11 — Validation &amp; Projected Impact</span>
+    <h2>v2 isn't more screens. It's evidence.</h2>
+    <p>We left v1 with three falsifiable hypotheses — each tied to a specific, measurable outcome. This is what we'd test first.</p>
+    <div class="hypothesis-list">
+      <div class="hypothesis">
+        <div class="hypothesis-num">H1</div>
+        <div>
+          <div class="hypothesis-title">Dashboard CTA gets clicked</div>
+          <div class="hypothesis-desc">Users should click "Create Carousel" within 60 seconds of landing on the dashboard.</div>
+        </div>
+        <div class="hypothesis-target">25%+ click rate</div>
+      </div>
+      <div class="hypothesis">
+        <div class="hypothesis-num">H2</div>
+        <div>
+          <div class="hypothesis-title">List-as-calendar feels intuitive</div>
+          <div class="hypothesis-desc">Users should find their scheduled items without confusion — without needing a separate calendar grid.</div>
+        </div>
+        <div class="hypothesis-target">60% find it</div>
+      </div>
+      <div class="hypothesis">
+        <div class="hypothesis-num">H3</div>
+        <div>
+          <div class="hypothesis-title">Brand fidelity works without setup</div>
+          <div class="hypothesis-desc">Users should approve AI-generated carousels without needing to manually fix brand consistency.</div>
+        </div>
+        <div class="hypothesis-target">70%+ approve</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px;margin-bottom:8px;">If shipped end-to-end — the four bets.</h3>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-icon">🔁</div>
+        <div class="impact-title">Retention</div>
+        <div class="impact-desc">Users return weekly to schedule — not just once to create a deck.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">📈</div>
+        <div class="impact-title">TAM Expansion</div>
+        <div class="impact-desc">New audience: creators, content marketers, social media managers.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🏆</div>
+        <div class="impact-title">Differentiation</div>
+        <div class="impact-desc">Owns the slide-based content lifecycle end-to-end. No competitor does.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">💰</div>
+        <div class="impact-title">Monetization</div>
+        <div class="impact-desc">A Creator tier — higher ARPU than the deck-only plan. Pro ($12.4/mo) → Premium ($23.3/mo).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="container">
+    <span class="section-tag">12 — Reflection</span>
+    <h2>Case studies are won by what you cut, not what you include.</h2>
+    <p>Four weeks is enough time to ship a feature. It is not enough time to validate it — and pretending otherwise is the most common capstone mistake.</p>
+
+    <div class="reflection-grid">
+      <div class="reflection-card">
+        <h4>What worked</h4>
+        <p>Reframing the brief. A three-person team with clear roles. Committing to design bets early meant every disagreement had a reference point.</p>
+      </div>
+      <div class="reflection-card">
+        <h4>What we'd do differently</h4>
+        <p>Talk to users in week 1. Cut earlier. Build the harder thing first — the system before the feature.</p>
+      </div>
+      <div class="reflection-card">
+        <h4>What we learned</h4>
+        <p>"Saying 'this is v2, not v1' — out loud, in writing — is how you ship something real instead of something theoretical."</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px;margin-bottom:20px;">Individual reflections</h3>
+    <div class="annotation-grid">
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar">AS</div>
+          <div>
+            <div class="annotation-name">Ashutosh Shukla</div>
+            <div class="annotation-section">@designedbyashutosh</div>
+          </div>
+        </div>
+        <div class="annotation-text" style="color:var(--muted);font-style:italic;">Add your reflection here</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar" style="background:#5B2EFF;">HJ</div>
+          <div>
+            <div class="annotation-name">Hritika Jain</div>
+            <div class="annotation-section">@hritikajaindesign</div>
+          </div>
+        </div>
+        <div class="annotation-text" style="color:var(--muted);font-style:italic;">Add your reflection here</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-author">
+          <div class="annotation-avatar" style="background:#E85D04;">MU</div>
+          <div>
+            <div class="annotation-name">Manthan Ugemuge</div>
+            <div class="annotation-section">@bymanthan</div>
+          </div>
+        </div>
+        <div class="annotation-text" style="color:var(--muted);font-style:italic;">Add your reflection here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <span class="section-tag">Team</span>
+    <h2>Built by three.</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">AS</div>
+        <div>
+          <div class="team-name">Ashutosh Shukla</div>
+          <div class="team-handle">@designedbyashutosh</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card" style="border:none;padding:0;background:transparent;">
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#5B2EFF;">HJ</div>
+        <div>
+          <div class="team-name">Hritika Jain</div>
+          <div class="team-handle">@hritikajaindesign</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#E85D04;">MU</div>
+        <div>
+          <div class="team-name">Manthan Ugemuge</div>
+          <div class="team-handle">@bymanthan</div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:24px;font-size:13px;color:var(--muted);">Brief 3 · Capstone · 10k Designers</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>MagicSlides.ai · Case Study · 10k Designers · 2025</p>
+  <a href="#" class="back-top">↑ Back to top</a>
+</footer>
+
+</body>
+</html>
